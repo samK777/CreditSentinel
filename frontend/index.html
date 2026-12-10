@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreditSentinel | Fraud Intelligence</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2e;--panel2:#18233a;--line:#263450;--text:#edf3ff;--muted:#9aa9c3;--blue:#75a7ff;--red:#ff6f7d;--amber:#ffc86b;--green:#5cdbb0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,sans-serif}button,input,select{font:inherit}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.sidebar{background:#0d1426;border-right:1px solid var(--line);padding:26px 16px}.brand{font-size:20px;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--blue)}.tag{color:var(--muted);font-size:11px;margin-top:6px}.nav{margin-top:35px;display:grid;gap:8px}.nav button{background:transparent;border:0;color:var(--muted);padding:12px;text-align:left;border-radius:9px;cursor:pointer}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}.sidebar-note{margin-top:35px;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--muted);font-size:12px;line-height:1.6}
+main{padding:30px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.eyebrow{color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700}.title{font-size:28px;margin:7px 0}.sub{color:var(--muted)}.pill{border:1px solid #6a5428;background:#342919;color:var(--amber);padding:8px 11px;border-radius:99px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:25px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.metric-label{color:var(--muted);font-size:12px}.metric{font-size:28px;font-weight:750;margin:12px 0 7px}.trend{font-size:11px;color:var(--green)}.section-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}.card h3{font-size:14px;margin:0 0 17px}.chart{height:185px;display:flex;align-items:end;gap:12px;padding:12px 5px 0;border-bottom:1px solid var(--line)}.barwrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;color:var(--muted);font-size:10px}.bar{width:70%;max-width:42px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#7fb0ff,#3858b6);min-height:5px}.donut-wrap{display:flex;align-items:center;gap:24px;min-height:185px}.donut{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--red) 0 9%,var(--amber) 9% 29%,var(--green) 29% 100%);position:relative;flex-shrink:0}.donut:after{content:"Risk\\A mix";white-space:pre;position:absolute;inset:24px;border-radius:50%;background:var(--panel);display:grid;place-content:center;text-align:center;font-size:13px;font-weight:700}.legend{display:grid;gap:13px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}.table-card{margin-top:14px}.table-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}.search{background:#0e1729;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 11px;min-width:220px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;padding:12px;border-bottom:1px solid var(--line)}td{padding:14px 12px;border-bottom:1px solid #202b40;font-size:12px}tr:last-child td{border-bottom:0}.risk{padding:5px 8px;border-radius:99px;font-size:10px;font-weight:700}.critical{background:#48212b;color:#ff8994}.high{background:#49341e;color:#ffca75}.medium{background:#253b61;color:#a8c9ff}.low{background:#173d36;color:#6ee3bd}.action{background:#263b60;border:1px solid #38578b;color:#dbe8ff;padding:7px 9px;border-radius:7px;cursor:pointer}.foot{color:var(--muted);font-size:11px;margin-top:17px;line-height:1.6}.toast{display:none;margin-top:12px;padding:12px;border:1px solid #375b80;background:#142944;border-radius:10px;color:#cfe2ff}.view{display:none}.view.active{display:block}.formrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.formrow input,.formrow select{background:#0e1729;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px}.empty{padding:35px;text-align:center;color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{padding:16px;border-right:0;border-bottom:1px solid var(--line)}.nav{display:flex;flex-wrap:wrap;margin-top:16px}.sidebar-note{display:none}main{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-grid{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.title{font-size:23px}}
+</style></head>
+<body>
+<div class="layout">
+<aside class="sidebar"><div class="brand">Credit<span>Sentinel</span></div><div class="tag">FINANCIAL TRANSACTION INTELLIGENCE</div>
+<nav class="nav"><button class="active" data-view="overview">▦ &nbsp; Overview</button><button data-view="transactions">▤ &nbsp; Transactions</button><button data-view="alerts">⚑ &nbsp; Fraud alerts</button><button data-view="investigations">◎ &nbsp; Investigations</button><button data-view="models">⌁ &nbsp; Model insights</button></nav>
+<div class="sidebar-note"><b style="color:var(--text)">Prototype status</b><br>ML API and PostgreSQL prediction integration are implemented. Some dashboard views still use illustrative sample records.</div>
+</aside>
+<main>
+<div class="top"><div><div class="eyebrow">Risk intelligence workspace</div><h1 class="title" id="pageTitle">Overview</h1><div class="sub" id="pageSub">Monitor transaction activity and investigate potential financial fraud.</div></div><div class="pill">● DEMO DATA · NOT LIVE</div></div>
+<section class="view active" id="overview">
+<div class="grid">
+<div class="card"><div class="metric-label">Dataset transactions</div><div class="metric" id="totalMetric">12,480</div><div class="trend">Actual dataset records</div></div>
+<div class="card"><div class="metric-label">Dataset-labeled fraud cases</div><div class="metric" id="flagMetric">184</div><div class="trend" style="color:var(--amber)">Ground-truth labels in research dataset</div></div>
+<div class="card"><div class="metric-label">Dataset-labeled genuine cases</div><div class="metric" id="criticalMetric">27</div><div class="trend" style="color:var(--red)">Not the live alert count</div></div>
+<div class="card"><div class="metric-label">Dataset fraud rate</div><div class="metric">1.47%</div><div class="trend" style="color:var(--muted)">Calculated from dataset labels</div></div>
+</div>
+<div class="section-grid">
+<div class="card"><h3>Transaction activity · sample weekly volume</h3><div class="chart"><div class="barwrap"><div class="bar" style="height:43%"></div>Mon</div><div class="barwrap"><div class="bar" style="height:64%"></div>Tue</div><div class="barwrap"><div class="bar" style="height:53%"></div>Wed</div><div class="barwrap"><div class="bar" style="height:78%"></div>Thu</div><div class="barwrap"><div class="bar" style="height:60%"></div>Fri</div><div class="barwrap"><div class="bar" style="height:92%"></div>Sat</div><div class="barwrap"><div class="bar" style="height:69%"></div>Sun</div></div></div>
+<div class="card"><h3>Risk distribution · illustrative</h3><div class="donut-wrap"><div class="donut"></div><div class="legend"><div><span class="dot" style="background:var(--red)"></span>Critical / High <b>9%</b></div><div><span class="dot" style="background:var(--amber)"></span>Medium <b>20%</b></div><div><span class="dot" style="background:var(--green)"></span>Low <b>71%</b></div></div></div></div>
+</div>
+<div class="card table-card"><div class="table-head"><h3 style="margin:0">Priority transactions</h3><button class="action" onclick="setView('transactions')">View all transactions →</button></div><div id="priorityTable"></div></div>
+</section>
+<section class="view" id="transactions"><div class="card table-card"><div class="table-head"><h3 style="margin:0">Transaction explorer</h3><input class="search" id="search" placeholder="Search ID, merchant, or status..."></div><div id="allTable"></div></div></section>
+<section class="view" id="alerts"><div class="card"><h3>Fraud alerts queue</h3><p class="sub">Alerts are generated when a configured risk threshold is crossed. These sample alerts are illustrative.</p><div id="alertsTable"></div></div></section>
+<section class="view" id="investigations"><div class="card"><h3>Investigation workflow</h3><p class="sub">Select a transaction to create a demo case and record a review status. In the MVP, this will be persisted through the backend and audit tables.</p><div class="formrow"><select id="caseTxn"><option>TXN-10482</option><option>TXN-10477</option><option>TXN-10461</option><option>TXN-10455</option></select><select id="caseStatus"><option>Open</option><option>Under Review</option><option>Marked Safe</option><option>Confirmed Suspicious</option></select><input id="caseNote" placeholder="Investigator note"><button class="action" onclick="saveCase()">Save demo action</button></div><div id="caseToast" class="toast"></div><div id="caseList"></div></div></section>
+<section class="view" id="models"><div class="grid"><div class="card"><div class="metric-label">Planned supervised models</div><div class="metric">03</div><div class="sub">Logistic Regression · Random Forest · XGBoost</div></div><div class="card"><div class="metric-label">Anomaly detector</div><div class="metric">IF</div><div class="sub">Isolation Forest</div></div><div class="card"><div class="metric-label">Explainability</div><div class="metric">SHAP</div><div class="sub">Feature contribution explanations</div></div><div class="card"><div class="metric-label">Evaluation</div><div class="metric">PR-AUC</div><div class="sub">Alongside precision, recall and F1</div></div></div><div class="card" style="margin-top:14px"><h3>Model evaluation status</h3><p class="sub">No models have been trained in this prototype. Metrics will appear here after training and evaluation; no performance claims are made yet.</p></div></section>
+<div class="foot">CreditSentinel · PBL-II prototype · Sample data only. Not connected to a live financial institution and not suitable for real financial decisions.</div>
+</main></div>
+<script>
+const rows=[
+{id:"TXN-10482",merchant:"Northstar Electronics",amount:85000,location:"Jaipur",device:"New",score:94,level:"Critical",status:"Open"},
+{id:"TXN-10477",merchant:"QuickCart Online",amount:24990,location:"Delhi",device:"Known",score:82,level:"Critical",status:"Open"},
+{id:"TXN-10461",merchant:"Metro Travel",amount:18400,location:"Mumbai",device:"New",score:73,level:"High",status:"Under Review"},
+{id:"TXN-10455",merchant:"Daily Basket",amount:1250,location:"Jaipur",device:"Known",score:58,level:"High",status:"Open"},
+{id:"TXN-10442",merchant:"Cafe Avenue",amount:780,location:"Jaipur",device:"Known",score:38,level:"Medium",status:"Open"},
+{id:"TXN-10431",merchant:"Booklane",amount:1499,location:"Delhi",device:"Known",score:18,level:"Low",status:"Closed"},
+{id:"TXN-10419",merchant:"Cloud Gadgets",amount:52300,location:"Pune",device:"New",score:88,level:"Critical",status:"Open"},
+{id:"TXN-10408",merchant:"City Fuel",amount:3200,location:"Jaipur",device:"Known",score:29,level:"Medium",status:"Open"}];
+const cases=[];
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function table(list){if(!list.length)return '<div class="empty">No matching transactions.</div>';return '<div class="table-scroll"><table><thead><tr><th>TRANSACTION</th><th>MERCHANT</th><th>AMOUNT</th><th>DEVICE</th><th>RISK SCORE*</th><th>RISK</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>'+list.map(r=>`<tr><td><b>${r.id}</b></td><td>${r.merchant}</td><td>${money(r.amount)}</td><td>${r.device}</td><td>${r.score}/100</td><td><span class="risk ${r.level.toLowerCase()}">${r.level}</span></td><td>${r.status}</td><td><button class="action" onclick="inspect('${r.id}')">Inspect</button></td></tr>`).join("")+'</tbody></table></div>'}
+function render(){document.getElementById("priorityTable").innerHTML=table(rows.filter(r=>r.score>=70).slice(0,4));document.getElementById("allTable").innerHTML=table(rows.filter(r=>(document.getElementById("search")?.value||"").toLowerCase().split(" ").every(q=>(r.id+" "+r.merchant+" "+r.status+" "+r.level).toLowerCase().includes(q))));document.getElementById("alertsTable").innerHTML=table(rows.filter(r=>r.score>=70));document.getElementById("caseList").innerHTML=cases.length?'<h3>Demo investigation actions</h3>'+cases.map(c=>`<p style="border-top:1px solid var(--line);padding:12px 0"><b>${c.id}</b> — ${c.status}<br><span class="sub">${c.note||"No note entered"} · ${c.time}</span></p>`).join(""):'<div class="empty">No investigation actions recorded yet.</div>'}
+const titles={overview:["Overview","Monitor transaction activity and investigate potential financial fraud."],transactions:["Transactions","Search and inspect transaction records."],alerts:["Fraud alerts","Prioritize suspicious activity for review."],investigations:["Investigations","Record analyst review decisions and actions."],models:["Model insights","Planned model pipeline and evaluation approach."]};
+function setView(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("active",e.id===v));document.querySelectorAll(".nav button").forEach(e=>e.classList.toggle("active",e.dataset.view===v));document.getElementById("pageTitle").textContent=titles[v][0];document.getElementById("pageSub").textContent=titles[v][1];}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.getElementById("search").addEventListener("input",render);
+function inspect(id){const r=rows.find(x=>x.id===id);alert(`Sample transaction: ${r.id}\nMerchant: ${r.merchant}\nAmount: ${money(r.amount)}\nRisk score: ${r.score}/100 (illustrative)\nDevice: ${r.device}\nRisk level: ${r.level}\n\nPlanned next: model probability, anomaly score, SHAP explanation, and related transactions.`)}
+function saveCase(){const id=document.getElementById("caseTxn").value;cases.unshift({id,status:document.getElementById("caseStatus").value,note:document.getElementById("caseNote").value,time:new Date().toLocaleString()});const t=document.getElementById("caseToast");t.style.display="block";t.textContent="Demo action recorded in this browser session. Backend persistence is not connected yet.";document.getElementById("caseNote").value="";render()}
+render();
+</script>
+<!-- CreditSentinel: Live Model Test -->
+<section id="cs-live-test" style="margin:28px auto;max-width:1100px;padding:24px;border:1px solid #334155;border-radius:16px;background:#111827;color:#f8fafc;font-family:Arial,sans-serif">
+  <h2>Live Model Test</h2>
+  <p style="color:#94a3b8">Test real dataset transactions using the trained Random Forest model.</p>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0">
+    <button id="cs-load" style="padding:11px 16px;background:#334155;color:white;border:0;border-radius:8px;cursor:pointer">Load Transactions</button>
+    <select id="cs-transaction" style="min-width:250px;padding:11px;background:#1e293b;color:white;border:1px solid #475569;border-radius:8px">
+      <option value="">Load transactions first</option>
+    </select>
+    <button id="cs-predict" style="padding:11px 16px;background:#2563eb;color:white;border:0;border-radius:8px;cursor:pointer">Run Fraud Check</button>
+  </div>
+
+  <p id="cs-status" role="status" style="color:#93c5fd">Waiting to load transactions.</p>
+
+  <div id="cs-result" style="display:none;margin-top:20px;padding:22px;border:1px solid #334155;border-radius:14px;background:#0b1220">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div>
+        <p style="margin:0 0 7px;color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1.2px">Model assessment</p>
+        <h3 id="cs-label" style="font-size:23px;margin:0 0 8px">Prediction</h3>
+        <p id="cs-match" style="margin:0;color:#cbd5e1"></p>
+      </div>
+      <div id="cs-badge" style="padding:8px 12px;border-radius:999px;background:#1e293b;color:#cbd5e1;font-size:12px;font-weight:700">RESULT</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px">
+      <div style="padding:16px;border:1px solid #263449;border-radius:11px;background:#111c2e">
+        <p style="margin:0 0 8px;color:#94a3b8;font-size:12px">ESTIMATED FRAUD PROBABILITY</p>
+        <strong id="cs-risk" style="font-size:27px;color:#fbbf24">—</strong>
+        <div style="height:7px;background:#263449;border-radius:99px;margin-top:12px;overflow:hidden"><div id="cs-risk-bar" style="height:100%;width:0;background:#f59e0b;border-radius:99px;transition:width .25s"></div></div>
+      </div>
+      <div style="padding:16px;border:1px solid #263449;border-radius:11px;background:#111c2e">
+        <p style="margin:0 0 8px;color:#94a3b8;font-size:12px">ACTUAL DATASET LABEL</p>
+        <strong id="cs-actual" style="font-size:22px">—</strong>
+        <p id="cs-transaction-id" style="margin:8px 0 0;color:#94a3b8;font-size:12px"></p>
+      </div>
+    </div>
+    <p style="margin:18px 0 0;color:#94a3b8;font-size:12px;line-height:1.6">Research prototype only. Probability is a model estimate, not a guarantee. Do not use for real-world banking decisions.</p>
+  </div>
+</section>
+
+<script>
+(() => {
+  const API = "http://127.0.0.1:8000";
+  const loadButton = document.getElementById("cs-load");
+  const predictButton = document.getElementById("cs-predict");
+  const selector = document.getElementById("cs-transaction");
+  const status = document.getElementById("cs-status");
+  const result = document.getElementById("cs-result");
+  let transactions = [];
+
+  loadButton.addEventListener("click", async () => {
+    status.textContent = "Loading transactions...";
+    try {
+      const response = await fetch(`${API}/sample-transactions`);
+      if (!response.ok) throw new Error(`API error: ${response.status}`);
+      const data = await response.json();
+      transactions = data.transactions;
+      selector.innerHTML = "";
+
+      transactions.forEach((tx, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = `ID ${tx.id} | Amount: ${tx.amount.toFixed(2)} | Actual: ${tx.actual_class === 1 ? "Fraud" : "Genuine"}`;
+        selector.appendChild(option);
+      });
+
+      status.textContent = `Loaded ${transactions.length} transactions successfully.`;
+      result.style.display = "none";
+    } catch (error) {
+      status.textContent = `Could not load transactions: ${error.message}. Check that the API is running.`;
+    }
+  });
+
+  predictButton.addEventListener("click", async () => {
+    if (selector.value === "" || !transactions.length) {
+      status.textContent = "Load transactions and select one first.";
+      return;
+    }
+
+    const tx = transactions[Number(selector.value)];
+    status.textContent = "Running fraud check...";
+
+    try {
+      const response = await fetch(`${API}/predict`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ features: tx.features })
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(JSON.stringify(data.detail || data));
+
+      const predictedFraud = String(data.label).toLowerCase() === "fraud";
+      const actualLabel = tx.actual_class === 1 ? "Fraud" : "Genuine";
+      const matches = String(data.label).toLowerCase() === actualLabel.toLowerCase();
+      const probability = Math.max(0, Math.min(100, Number(data.risk_percent) || 0));
+
+      document.getElementById("cs-label").textContent = `Prediction: ${data.label}`;
+      document.getElementById("cs-label").style.color = predictedFraud ? "#ff8994" : "#6ee3bd";
+      document.getElementById("cs-risk").textContent = `${probability.toFixed(2)}%`;
+      document.getElementById("cs-risk-bar").style.width = `${probability}%`;
+      document.getElementById("cs-risk-bar").style.background = predictedFraud ? "#fb7185" : "#5cdbb0";
+      document.getElementById("cs-actual").textContent = actualLabel;
+      document.getElementById("cs-actual").style.color = tx.actual_class === 1 ? "#ff8994" : "#6ee3bd";
+      document.getElementById("cs-transaction-id").textContent = `Dataset transaction ID: ${tx.id}`;
+      document.getElementById("cs-match").textContent = matches
+        ? "Prediction matches the dataset label for this transaction."
+        : "Prediction differs from the dataset label for this transaction.";
+      const badge = document.getElementById("cs-badge");
+      badge.textContent = matches ? "LABEL MATCH" : "LABEL MISMATCH";
+      badge.style.background = matches ? "#12372f" : "#49212a";
+      badge.style.color = matches ? "#6ee3bd" : "#ff8994";
+      result.style.display = "block";
+      status.textContent = "Prediction completed successfully.";
+    } catch (error) {
+      status.textContent = `Prediction failed: ${error.message}. Check API and CORS settings.`;
+    }
+  });
+})();
+</script>
+<script>
+async function loadRealAnalytics() {
+  try {
+    const response = await fetch("http://127.0.0.1:8000/analytics");
+
+    if (!response.ok) {
+      throw new Error("Analytics API request failed");
+    }
+
+    const data = await response.json();
+
+    document.getElementById("totalMetric").textContent =
+      data.total_transactions.toLocaleString("en-IN");
+
+    document.getElementById("flagMetric").textContent =
+      data.fraud_transactions.toLocaleString("en-IN");
+
+    document.getElementById("criticalMetric").textContent =
+      data.genuine_transactions.toLocaleString("en-IN");
+
+    const metricCards = document.querySelectorAll("#overview .grid .card");
+    const fraudRateCard = metricCards[3];
+
+    if (fraudRateCard) {
+      fraudRateCard.querySelector(".metric").textContent =
+        data.fraud_rate_percent + "%";
+
+      fraudRateCard.querySelector(".trend").textContent =
+        "Calculated from actual dataset labels";
+    }
+
+    document.querySelector(".pill").textContent =
+      "● DATASET CONNECTED · RESEARCH DEMO";
+
+  } catch (error) {
+    console.error("Could not load analytics:", error);
+  }
+}
+
+loadRealAnalytics();
+</script>
+
+<section id="db-transactions-section" style="margin:24px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px">
+  <div class="table-head">
+    <div>
+      <h2 style="font-size:18px;margin:0 0 7px">Live Database Transactions</h2>
+      <p class="sub" style="margin:0">Records retrieved from PostgreSQL through the FastAPI backend.</p>
+    </div>
+    <button class="action" id="refreshDbTransactions">Refresh records</button>
+  </div>
+  <div id="dbTransactionsStatus" class="sub" style="margin:12px 0">Click Refresh records to load database entries.</div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr>
+        <th>DB ID</th><th>Transaction reference</th><th>Amount (INR)</th>
+        <th>Fraud probability</th><th>Prediction</th><th>Risk score</th>
+        <th>Risk level</th><th>Alert</th>
+      </tr></thead>
+      <tbody id="dbTransactionsBody">
+        <tr><td colspan="8" class="empty">No records loaded yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<script>
+(() => {
+  const button = document.getElementById("refreshDbTransactions");
+  const status = document.getElementById("dbTransactionsStatus");
+  const body = document.getElementById("dbTransactionsBody");
+
+  const safe = value => String(value ?? "—").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+
+  async function loadDbTransactions() {
+    button.disabled = true;
+    status.textContent = "Loading records from PostgreSQL…";
+    try {
+      const response = await fetch("http://127.0.0.1:8000/db-transactions");
+      if (!response.ok) throw new Error("API returned HTTP " + response.status);
+      const data = await response.json();
+
+      body.innerHTML = "";
+      if (!data.transactions || data.transactions.length === 0) {
+        body.innerHTML = '<tr><td colspan="8" class="empty">No database transactions found.</td></tr>';
+      } else {
+        data.transactions.forEach(t => {
+          const row = document.createElement("tr");
+          const probability = Number(t.fraud_probability);
+          const probabilityText = t.fraud_probability == null
+            ? "—" : (probability * 100).toFixed(2) + "%";
+          const alertText = t.alert_id == null
+            ? "No alert" : safe(t.alert_severity) + " · " + safe(t.alert_status);
+
+          row.innerHTML = `
+            <td>${safe(t.id)}</td>
+            <td>${safe(t.reference)}</td>
+            <td>${t.amount == null ? "—" : Number(t.amount).toLocaleString("en-IN", {maximumFractionDigits:2})}</td>
+            <td>${probabilityText}</td>
+            <td>${t.predicted_label == null ? "—" : (t.predicted_label ? "Fraud" : "Genuine")}</td>
+            <td>${t.risk_score == null ? "—" : Number(t.risk_score).toFixed(2)}</td>
+            <td>${safe(t.risk_level)}</td>
+            <td>${alertText}</td>`;
+          body.appendChild(row);
+        });
+      }
+      status.textContent = `Loaded ${data.count} database records successfully.`;
+    } catch (error) {
+      console.error("Database transaction load failed:", error);
+      status.textContent = "Could not load records. Check that the FastAPI server is running on port 8000.";
+      body.innerHTML = '<tr><td colspan="8" class="empty">Database records unavailable. Check the API server and try again.</td></tr>';
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  button.addEventListener("click", loadDbTransactions);
+  loadDbTransactions();
+})();
+</script>
+
+</body>
+</html>

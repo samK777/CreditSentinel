@@ -1,0 +1,22 @@
+flowchart TD
+    A[Transaction Dataset: CSV] --> B[FastAPI Backend]
+    A --> C[Dataset Analytics]
+
+    B --> D[Trained Random Forest Model]
+    D --> E[Fraud Probability Prediction]
+    E --> F[Risk Scoring]
+    F --> G[PostgreSQL Database]
+
+    B --> H[Sample Transaction Endpoint]
+    B --> I[Prediction Endpoint]
+    B --> J[Database Transactions Endpoint]
+    C --> K[Analytics Endpoint]
+
+    H --> L[HTML / CSS / JavaScript Dashboard]
+    I --> L
+    J --> L
+    K --> L
+
+    L --> M[Overview and Model Testing]
+    L --> N[Transaction and Alert Views]
+    L --> O[Investigation Demo]

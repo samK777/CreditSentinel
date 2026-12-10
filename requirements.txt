@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+psycopg[binary]
+joblib
+pandas
+scikit-learn
+matplotlib
+pydantic
